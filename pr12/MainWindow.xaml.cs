@@ -79,7 +79,7 @@ namespace pr12
         {
             cbGenres.Items.Add("Выберите...");
             foreach (Classes.Genre Genre in AllGenres)
-                cbAuthors.Items.Add(Genre.Name);
+                cbGenres.Items.Add(Genre.Name);
         }
 
         public void AddYears()

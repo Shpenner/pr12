@@ -29,6 +29,8 @@ namespace pr12.Elements
 
             tbAuthor.Text = $"Автор: {Book.ToAuthors()}";
 
+            tbGenre.Text = $"Жанр: {Book.ToGenres()}";
+
         }
     }
 }

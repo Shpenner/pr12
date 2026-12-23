@@ -46,5 +46,18 @@ namespace pr12.Classes
             return toAuthors;
         }
 
+        public string ToGenres()
+        {
+            string toGenres = "";
+            for (int iGenre = 0; iGenre < this.Genres.Count; iGenre++)
+            {
+                toGenres += this.Genres[iGenre].Name;
+                if (iGenre < this.Genres.Count - 1)
+                    toGenres += ", ";
+            }
+            return toGenres;
+        }
+
+
     }
 }

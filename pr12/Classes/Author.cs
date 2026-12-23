@@ -10,7 +10,7 @@ namespace pr12.Classes
     {
         public int Id { get; set; }
         public string FIO { get; set; }
-        public Author(int i, string fio)
+        public Author(int Id, string FIO)
         {
             this.Id = Id;
             this.FIO = FIO;
