@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -20,9 +21,77 @@ namespace pr12
     /// </summary>
     public partial class MainWindow : Window
     {
+        List<Classes.Author> AllAuthors = Classes.Author.AllAuthors();
+        List<Classes.Genre> AllGenres = Classes.Genre.AllGenres();
+        List<Classes.Book> AllBook = Classes.Book.AllBook();
         public MainWindow()
         {
             InitializeComponent();
+
+            AddAuthors();
+            AddGenres();
+            AddYears();
+
+            CreateUI(AllBook);
+        }
+
+        public void CreateUI(List<Classes.Book> AllBook)
+        {
+            parent.Children.Clear();
+            foreach (Classes.Book Book in AllBook)
+                parent.Children.Add(new Elements.Element(Book));
+        }
+
+        private void Search_Book(object sender, KeyEventArgs e) =>
+    Search();
+
+        private void SelectAuthor(object sender, SelectionChangedEventArgs e) =>
+            Search();
+
+        public void Search()
+        {
+            List<Classes.Book> FindBook = AllBook.FindAll(x => x.Name.ToLower().Contains(tbSearch.Text.ToLower()));
+
+            if (cbAuthors.SelectedIndex > 0)
+            {
+                Classes.Author SelectAuthor = AllAuthors.Find(x => x.FIO == cbAuthors.SelectedItem.ToString());
+                FindBook = FindBook.FindAll(x => x.Authors.Find(y => y.Id == SelectAuthor.Id) != null);
+            }
+            if (cbGenres.SelectedIndex > 0)
+            {
+                Classes.Genre SelectGender = AllGenres.Find(x => x.Name == cbGenres.SelectedItem.ToString());
+                FindBook = FindBook.FindAll(x => x.Genres.Find(y => y.Id == SelectGender.Id) != null);
+            }
+            if (cbYear.SelectedIndex > 0)
+                FindBook = FindBook.FindAll(x => x.Year == Convert.ToInt32(cbYear.SelectedItem.ToString()));
+            CreateUI(FindBook);
+        }
+
+
+        public void AddAuthors()
+        {
+            cbAuthors.Items.Add("Выберите...");
+            foreach (Classes.Author Author in AllAuthors)
+                cbAuthors.Items.Add(Author.FIO);
+        }
+
+        public void AddGenres()
+        {
+            cbGenres.Items.Add("Выберите...");
+            foreach (Classes.Genre Genre in AllGenres)
+                cbAuthors.Items.Add(Genre.Name);
+        }
+
+        public void AddYears()
+        {
+            cbYear.Items.Add("Выберите...");
+            List<int> AllYears = new List<int>();
+            foreach(Classes.Book Book in AllBook)
+                if(AllYears.Find(x=> x == Book.Year) == 0)
+                {
+                    AllYears.Add(Book.Year);
+                    cbYear.Items.Add(Book.Year);
+                }
         }
     }
 }
