@@ -13,6 +13,8 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.IO;
+using pr12.Classes;
 
 namespace pr12
 {
@@ -31,8 +33,55 @@ namespace pr12
             AddAuthors();
             AddGenres();
             AddYears();
+            SaveAuthors();
+            SaveGenres();
+            SaveBoooks();
 
             CreateUI(AllBook);
+        }
+
+        public void SaveAuthors()
+        {
+            List<string> lines = new List<string>();
+            foreach(Classes.Author Author in AllAuthors)
+            {
+                lines.Add($"{Author.Id};{Author.FIO}");
+            }
+            File.WriteAllLines("Authors.txt", lines);
+        }
+
+        public void SaveGenres()
+        {
+            List<string> lines = new List<string>();
+            foreach(Classes.Genre Genre in AllGenres)
+            {
+                lines.Add($"{Genre.Id};{Genre.Name}");
+            }
+            File.WriteAllLines("Genres.txt", lines);
+        }
+
+        public void SaveBoooks()
+        {
+            List<string> lines = new List<string>();
+            foreach (Classes.Book Book in AllBook)
+            {
+                List<int> AuthorsId = new List<int>();
+                foreach (Classes.Author Author in Book.Authors)
+                {
+                    AuthorsId.Add(Author.Id);
+                }
+                string Authors = string.Join(",", AuthorsId);
+
+                List<int> GenresId = new List<int>();
+                foreach(Classes.Genre Genre in Book.Genres)
+                {
+                    GenresId.Add(Genre.Id);
+                }
+                string Genres = string.Join(",", GenresId);
+
+                lines.Add($"{Book.Id};{Book.Name};{Book.Year},{Genres};{Authors}");
+            }
+            File.WriteAllLines("books.txt", lines);
         }
 
         public void CreateUI(List<Classes.Book> AllBook)
