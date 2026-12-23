@@ -15,6 +15,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.IO;
 using pr12.Classes;
+using Microsoft.Win32;
 
 namespace pr12
 {
@@ -26,6 +27,7 @@ namespace pr12
         List<Classes.Author> AllAuthors = Classes.Author.AllAuthors();
         List<Classes.Genre> AllGenres = Classes.Genre.AllGenres();
         List<Classes.Book> AllBook = Classes.Book.AllBook();
+        List<Classes.Book> FilteredBooks = new List<Classes.Book>();
         public MainWindow()
         {
             InitializeComponent();
@@ -89,6 +91,31 @@ namespace pr12
             parent.Children.Clear();
             foreach (Classes.Book Book in AllBook)
                 parent.Children.Add(new Elements.Element(Book));
+            FilteredBooks = AllBook;
+        }
+
+        public void SaveFilteredBoooks(string path)
+        {
+            List<string> lines = new List<string>();
+            foreach (Classes.Book Book in FilteredBooks)
+            {
+                List<int> AuthorsId = new List<int>();
+                foreach (Classes.Author Author in Book.Authors)
+                {
+                    AuthorsId.Add(Author.Id);
+                }
+                string Authors = string.Join(",", AuthorsId);
+
+                List<int> GenresId = new List<int>();
+                foreach (Classes.Genre Genre in Book.Genres)
+                {
+                    GenresId.Add(Genre.Id);
+                }
+                string Genres = string.Join(",", GenresId);
+
+                lines.Add($"{Book.Id};{Book.Name};{Book.Year},{Genres};{Authors}");
+            }
+            File.WriteAllLines(path, lines);
         }
 
         private void Search_Book(object sender, KeyEventArgs e) =>
@@ -141,6 +168,17 @@ namespace pr12
                     AllYears.Add(Book.Year);
                     cbYear.Items.Add(Book.Year);
                 }
+        }
+
+        private void Save(object sender, RoutedEventArgs e)
+        {
+            SaveFileDialog sfd = new SaveFileDialog();
+            sfd.Filter = "Текстовый файл (*.txt)|*.txt";
+
+            if (sfd.ShowDialog() == true)
+            {
+                SaveFilteredBoooks(sfd.FileName);
+            }
         }
     }
 }

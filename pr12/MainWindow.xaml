@@ -16,10 +16,11 @@
             <Label Content="#Поиск по наименованию:" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top" FontWeight="Bold"/>
             <Label Content="#Сортировка:" HorizontalAlignment="Left" Margin="10,64,0,0" VerticalAlignment="Top" FontWeight="Bold"/>
             <TextBox x:Name="tbSearch" KeyUp="Search_Book" Height="23"
-                 Margin="10,36,9.6,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Grid.ColumnSpan="3"/>
+                 Margin="10,36,10,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Grid.ColumnSpan="2"/>
             <ComboBox x:Name="cbAuthors" Margin="10,90,9.8,0" VerticalAlignment="Top" SelectionChanged="SelectAuthor"/>
             <ComboBox x:Name="cbGenres" Margin="10.2,90,9.6,0" VerticalAlignment="Top" Grid.Column="1" SelectionChanged="SelectAuthor"/>
             <ComboBox x:Name="cbYear" Margin="10.2,90,9.6,0" VerticalAlignment="Top" Grid.Column="2" SelectionChanged="SelectAuthor"/>
+            <Button Click="Save" Grid.Column="2" Content="Сохранить" Margin="17,23,10,48"/>
         </Grid>
         <ScrollViewer Margin="0,120,-0.4,0">
             <StackPanel x:Name="parent">
